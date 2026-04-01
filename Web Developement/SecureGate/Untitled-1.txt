@@ -1,0 +1,23 @@
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyAn7L_shQWg3W5hpb3SUlIW2HN8jVu7UmA",
+    authDomain: "loginform-c93ba.firebaseapp.com",
+    projectId: "loginform-c93ba",
+    storageBucket: "loginform-c93ba.firebasestorage.app",
+    messagingSenderId: "398236568224",
+    appId: "1:398236568224:web:0587abaa54cbb26c0c17c5",
+    measurementId: "G-6QCSBZ2QQQ"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>

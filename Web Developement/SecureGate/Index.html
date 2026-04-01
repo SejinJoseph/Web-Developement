@@ -1,0 +1,145 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Firebase Auth System</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f2f2f2;
+  display: flex;
+  justify-content: center;
+  margin-top: 80px;
+}
+
+.box {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  width: 320px;
+  box-shadow: 0 0 10px gray;
+}
+
+input {
+  width: 100%;
+  margin: 8px 0;
+  padding: 10px;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+#msg {
+  margin-top: 10px;
+  font-weight: bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+  <h2>Login / Signup</h2>
+
+  <input type="email" id="email" placeholder="Enter Email">
+  <input type="password" id="password" placeholder="Enter Password">
+
+  <button id="signup">Sign Up</button>
+  <button id="login">Login</button>
+
+  <p id="msg"></p>
+</div>
+
+<script type="module">
+
+// 🔥 Firebase Imports
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-analytics.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword }
+from "https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js";
+import { getDatabase, ref, set }
+from "https://www.gstatic.com/firebasejs/12.11.0/firebase-database.js";
+
+// 🔥 Your Firebase Config
+const firebaseConfig = {
+  apiKey: "AIzaSyAn7L_shQWg3W5hpb3SUlIW2HN8jVu7UmA",
+  authDomain: "loginform-c93ba.firebaseapp.com",
+  projectId: "loginform-c93ba",
+  storageBucket: "loginform-c93ba.firebasestorage.app",
+  messagingSenderId: "398236568224",
+  appId: "1:398236568224:web:0587abaa54cbb26c0c17c5",
+  measurementId: "G-6QCSBZ2QQQ"
+};
+
+// ✅ Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
+// UI Elements
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+const msg = document.getElementById("msg");
+
+// ✅ SIGNUP
+document.getElementById("signup").onclick = () => {
+
+  const e = email.value.trim();
+  const p = password.value.trim();
+
+  if (!e || !p) {
+    msg.style.color = "red";
+    msg.innerText = "Fill all fields!";
+    return;
+  }
+
+  createUserWithEmailAndPassword(auth, e, p)
+  .then((userCredential) => {
+
+    const user = userCredential.user;
+
+    // 🔥 Store user in database
+    set(ref(db, "users/" + user.uid), {
+      email: user.email,
+      uid: user.uid
+    });
+
+    msg.style.color = "green";
+    msg.innerText = "Signup success!";
+  })
+  .catch((error) => {
+    msg.style.color = "red";
+    msg.innerText = error.message;
+  });
+};
+
+// ✅ LOGIN
+document.getElementById("login").onclick = () => {
+
+  const e = email.value.trim();
+  const p = password.value.trim();
+
+  signInWithEmailAndPassword(auth, e, p)
+  .then(() => {
+    msg.style.color = "green";
+    msg.innerText = "Login success!";
+  })
+  .catch((error) => {
+    msg.style.color = "red";
+    msg.innerText = error.message;
+  });
+};
+
+</script>
+
+</body>
+</html>
+```
